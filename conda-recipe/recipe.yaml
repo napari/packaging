@@ -90,10 +90,10 @@ outputs:
       run_constraints:
         - pyside6 >=6.8.3
         - pyqt6 >=6.7
-        # pyproject.toml blocks Qt 6.11.0 and 6.11.1 through the pyside6 and
+        # pyproject.toml blocks Qt versions through the pyside6 and
         # pyqt6-qt6 versions; on conda-forge the Qt version is set by
         # qt6-main, which both pyside6 and pyqt6 depend on
-        - qt6-main !=6.11.0,!=6.11.1
+        - qt6-main !=6.11.0,!=6.11.1,!=6.11.3,!=6.12.0
     tests:
       - python:
           pip_check: true
