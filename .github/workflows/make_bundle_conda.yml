@@ -40,6 +40,20 @@ on:
         description: "App Store Connect API key (.p8 file), base64-encoded. Used to authenticate notarization requests."
       TEMP_KEYCHAIN_PASSWORD:
         description: "A password to temporarily create a keychain that stores the certificates (any value can do as long as it is a secret)"
+      WINDOWS_SIGNING_AZURE_CLIENT_ID:
+        description: "Client ID of the Azure service principal used to sign the Windows installer."
+      WINDOWS_SIGNING_AZURE_CLIENT_SECRET_VALUE:
+        description: "Client secret of the Azure service principal used to sign the Windows installer."
+      WINDOWS_SIGNING_AZURE_SUBSCRIPTION_ID:
+        description: "Azure subscription ID that holds the Artifact Signing account."
+      WINDOWS_SIGNING_AZURE_TENANT_ID:
+        description: "Azure tenant ID of the service principal used to sign the Windows installer."
+      WINDOWS_SIGNING_ENDPOINT:
+        description: "Endpoint of the Azure Artifact Signing account."
+      WINDOWS_SIGNING_ACCOUNT_NAME:
+        description: "Name of the Azure Artifact Signing account."
+      WINDOWS_SIGNING_PROFILE_NAME:
+        description: "Name of the certificate profile in the Azure Artifact Signing account."
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
     inputs:
