@@ -667,7 +667,6 @@ jobs:
             "${BASENAME}.${EXTENSION}" \
             "${BASENAME}.lockfile.txt" \
             --repo "${REPOSITORY}" \
-            --clobber
 
       - name: Test installation (Linux)
         if: runner.os == 'Linux'
