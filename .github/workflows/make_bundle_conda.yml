@@ -650,28 +650,23 @@ jobs:
           path: ${{ github.workspace }}/napari-packaging/_work/napari-${{ env.version }}-${{ runner.os }}-${{ env.arch-suffix }}.${{ env.extension }}
           retention-days: 7
 
-      - name: Get Release
+      - name: Upload Release Assets (Installer and Lockfile)
         if: inputs.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        id: get_release
-        uses: bruceadams/get-release@74c3d60f5a28f358ccf241a00c9021ea16f0569f # v1.3.2
-
-      - name: Upload Release Asset (Installer)
-        if: inputs.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1
-        with:
-          upload_url: ${{ steps.get_release.outputs.upload_url }}
-          asset_path: ${{ github.workspace }}/napari-packaging/_work/napari-${{ env.version }}-${{ runner.os }}-${{ env.arch-suffix }}.${{ env.extension }}
-          asset_name: napari-${{ env.version }}-${{ runner.os }}-${{ env.arch-suffix }}.${{ env.extension }}
-          asset_content_type: application/octet-stream
-
-      - name: Upload Release Asset (Lockfile)
-        if: inputs.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
-        with:
-          upload_url: ${{ steps.get_release.outputs.upload_url }}
-          asset_path: ${{ env.LOCKFILE_ARTIFACT_PATH }}
-          asset_name: napari-${{ env.version }}-${{ runner.os }}-${{ env.arch-suffix }}.lockfile.txt
-          asset_content_type: application/octet-stream
+        shell: bash
+        working-directory: napari-packaging/_work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          BASENAME: napari-${{ env.version }}-${{ runner.os }}-${{ env.arch-suffix }}
+          EXTENSION: ${{ env.extension }}
+        run: |
+          # gh uses the file name as the asset name, so rename the lockfile first
+          cp "${LOCKFILE_ARTIFACT_PATH}" "${BASENAME}.lockfile.txt"
+          gh release upload "${TAG}" \
+            "${BASENAME}.${EXTENSION}" \
+            "${BASENAME}.lockfile.txt" \
+            --repo "${REPOSITORY}" \
 
       - name: Test installation (Linux)
         if: runner.os == 'Linux'
